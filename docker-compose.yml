@@ -1,0 +1,15 @@
+# Optional: run MongoDB without a local install
+# From project root: docker compose up -d
+# Then start backend (backend/.env MONGODB_URI=mongodb://127.0.0.1:27017)
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - finance_mongo_data:/data/db
+
+volumes:
+  finance_mongo_data:
